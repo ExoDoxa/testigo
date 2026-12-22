@@ -21,7 +21,7 @@ A shop gets paid but the order never shows up. The log says `422`. Testigo says:
 
 ## Try it
 
-You need PHP 8.3 or later with SQLite, and Composer.
+You need PHP 8.4.1 or later with SQLite, and Composer.
 
 ```bash
 composer setup

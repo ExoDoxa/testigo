@@ -10,7 +10,7 @@
     ],
     "license": "MIT",
     "require": {
-        "php": "^8.3",
+        "php": "^8.4.1",
         "anthropic-ai/sdk": "^1.24",
         "guzzlehttp/guzzle": "^8.8",
         "laravel/framework": "^13.17",

@@ -10,7 +10,7 @@ Una tienda recibe un pago, pero el pedido nunca aparece. El registro dice `422`.
 
 ## Pruébalo
 
-Necesitas PHP 8.3 o superior con SQLite, y Composer.
+Necesitas PHP 8.4.1 o superior con SQLite, y Composer.
 
 ```bash
 composer setup
