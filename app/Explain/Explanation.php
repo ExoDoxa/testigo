@@ -12,7 +12,8 @@ readonly class Explanation
         public string $client,
         public string $support,
         public string $developer,
-        public bool $byAi = false,
+        /** The model that wrote it, or null when it came from the rules. */
+        public ?string $byAi = null,
     ) {}
 
     /** @return array<string, string> */

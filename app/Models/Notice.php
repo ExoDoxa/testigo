@@ -19,7 +19,6 @@ class Notice extends Model
             'status' => NoticeStatus::class,
             'diagnosis' => Diagnosis::class,
             'details' => 'array',
-            'ai_explanation' => 'array',
             'reply_approved_at' => 'datetime',
         ];
     }
@@ -32,6 +31,26 @@ class Notice extends Model
     public function attempts(): HasMany
     {
         return $this->hasMany(Attempt::class)->orderBy('id');
+    }
+
+    public function aiRuns(): HasMany
+    {
+        return $this->hasMany(AiRun::class)->orderBy('id');
+    }
+
+    public function latestRun(string $task): ?AiRun
+    {
+        return $this->aiRuns->where('task', $task)->last();
+    }
+
+    public function aiIsWorking(): bool
+    {
+        return $this->aiRuns->contains(fn (AiRun $run) => $run->isRunning());
+    }
+
+    public function aiIsStuck(): bool
+    {
+        return $this->aiRuns->contains(fn (AiRun $run) => $run->isStuck());
     }
 
     /** A notice with a bad signature is not proven to come from the sender, so nobody can push it through. */

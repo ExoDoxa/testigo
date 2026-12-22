@@ -10,9 +10,9 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        // One retry at most: a person is waiting for the page.
+        // One retry at most: if Anthropic is down, the next provider takes over.
         $this->app->bind(Client::class, fn () => new Client(requestOptions: [
-            'transporter' => new GuzzleClient(['timeout' => 40]),
+            'transporter' => new GuzzleClient(['timeout' => 120]),
             'maxRetries' => 1,
         ]));
     }

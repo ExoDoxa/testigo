@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Demo\DemoCases;
-use App\Explain\ClaudeExplainer;
 use App\Explain\Explanation;
 use App\Explain\RuleExplainer;
 use App\Models\Notice;
@@ -19,7 +18,6 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
-use Throwable;
 
 class PanelController extends Controller
 {
@@ -63,9 +61,11 @@ class PanelController extends Controller
         $draft = old('payload', $notice->latestPayload());
 
         return view('show', [
-            'notice' => $notice->load('attempts', 'source'),
+            'notice' => $notice->load('attempts', 'source', 'aiRuns'),
             'title' => $this->titleFor($notice),
             'explanation' => $this->explanationFor($notice),
+            'investigation' => $notice->latestRun('investigate'),
+            'writing' => $notice->latestRun('explain'),
             'draft' => $draft,
             'fix' => $notice->canResend() ? $fixes->for($draft, $notice->source->rules) : null,
             'next' => $this->pending()->whereKeyNot($notice->id)->orderByRaw('id > ?', [$notice->id])->latest('id')->first(),
@@ -116,24 +116,6 @@ class PanelController extends Controller
         return to_route('notices.show', $notice)->with('message', __('testigo.show.reply_saved'));
     }
 
-    public function askAi(Notice $notice, ClaudeExplainer $claude): RedirectResponse
-    {
-        abort_unless(config('testigo.ai.enabled') && $notice->diagnosis, 404);
-
-        try {
-            $notice->update([
-                'ai_explanation' => $claude->explain($notice, app()->getLocale())->toArray(),
-                'ai_locale' => app()->getLocale(),
-            ]);
-        } catch (Throwable $error) {
-            report($error);
-
-            return to_route('notices.show', $notice)->with('message', __('testigo.show.ai_failed'))->with('sent', 'failed');
-        }
-
-        return to_route('notices.show', $notice);
-    }
-
     public function sendDemo(Request $request, DemoCases $cases): RedirectResponse
     {
         $data = $request->validate(['case' => ['required', Rule::in(DemoCases::NAMES)]]);
@@ -176,8 +158,10 @@ class PanelController extends Controller
             return null;
         }
 
-        if ($notice->ai_explanation && $notice->ai_locale === app()->getLocale()) {
-            return new Explanation(...$notice->ai_explanation, byAi: true);
+        $written = $notice->aiRuns->where('task', 'explain')->where('status', 'done')->where('locale', app()->getLocale())->last();
+
+        if ($written) {
+            return new Explanation(...$written->result, byAi: $written->model);
         }
 
         return $this->rules->explain($notice, app()->getLocale());

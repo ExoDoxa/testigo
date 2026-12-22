@@ -3,7 +3,7 @@
 | Archivo | Qué hace |
 |---|---|
 | `RuleExplainer.php` | Llena las plantillas de `lang/`. Gratis y siempre disponible |
-| `ClaudeExplainer.php` | Pide a Claude una redacción mejor. Es opcional y cuesta |
+| `AiExplainer.php` | Pide a la IA una redacción mejor. Es opcional |
 | `Redactor.php` | Quita los datos del cliente antes de llamar a la IA |
 | `PayloadLines.php` | Marca en rojo la línea con el problema |
 

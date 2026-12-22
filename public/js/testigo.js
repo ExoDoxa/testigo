@@ -87,3 +87,22 @@ if (fresh) {
         } catch { /* The server is away. Try again on the next beat. */ }
     }, 6000);
 }
+
+// The AI works in the background. Reload when it is done, unless the person is busy typing.
+const wait = document.querySelector('[data-wait]');
+if (wait) {
+    let typed = false;
+    addEventListener('input', () => { typed = true; });
+    const timer = setInterval(async () => {
+        if (document.hidden) return;
+        try {
+            const { running, stuck } = await (await fetch(wait.dataset.wait, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })).json();
+            const hint = document.querySelector('[data-stuck]');
+            if (hint) hint.hidden = !stuck;
+            if (running) return;
+            clearInterval(timer);
+            if (!typed) return location.reload();
+            document.querySelector('.working').innerHTML = document.querySelector('.agent noscript')?.textContent ?? '';
+        } catch { /* Try again on the next beat. */ }
+    }, 2000);
+}

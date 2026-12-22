@@ -6,7 +6,7 @@ use App\Models\Notice;
 use Illuminate\Support\Arr;
 
 /** Fills the templates in lang/. Costs nothing, always answers, and says the same thing every time. */
-class RuleExplainer implements Explainer
+class RuleExplainer
 {
     public function explain(Notice $notice, string $locale): Explanation
     {

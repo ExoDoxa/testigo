@@ -158,6 +158,31 @@ pre { margin: .75rem 0 0; padding: .9rem 0; overflow-x: auto; background: var(--
 .history strong { margin-right: .4rem; }
 .history p { overflow-wrap: anywhere; }
 
+.to-ai { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .5rem; }
+.to-ai[aria-current] { font-weight: 700; text-decoration: none; }
+.agent { padding: 1.5rem; border: 2px solid var(--ink); border-radius: 10px; }
+.proposal { font-size: 1.5rem; font-weight: 700; line-height: 1.2; text-wrap: balance; }
+.working { display: flex; align-items: center; gap: .9rem; padding-left: 3px; }
+.agent .actions { margin-top: 1.1rem; }
+.steps { padding-left: 1.4rem; }
+.steps li { margin-bottom: 1.1rem; }
+.steps pre { max-height: 14rem; padding: .7rem 1rem; }
+.lead { max-width: 60ch; margin-top: .9rem; font-size: 1.22rem; }
+.ai { margin-top: 3rem; }
+.ai > p { max-width: 65ch; margin-top: .5rem; }
+.providers { max-width: 46rem; margin-top: 1rem; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
+.providers li { display: flex; align-items: center; gap: 1.1rem; padding: .9rem .3rem; border-bottom: 1px solid var(--edge); }
+.providers div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.scroll { margin-top: 1rem; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; border-top: 2px solid var(--ink); }
+th, td { padding: .7rem 1rem .7rem .3rem; text-align: left; border-bottom: 1px solid var(--edge); }
+th[scope=row] { font-weight: 500; min-width: 13rem; }
+tfoot tr:first-child > * { border-top: 2px solid var(--ink); }
+.mark { display: inline-flex; align-items: center; gap: .8rem; padding-left: 3px; line-height: 1.2; }
+.tally { margin: .8rem 0 0; padding-left: 1.2rem; }
+code { font: var(--mono); }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
 @media (max-width: 62rem) {
     .home, .detail { grid-template-columns: minmax(0, 1fr); }
     .bench { position: static; }
@@ -180,6 +205,8 @@ pre { margin: .75rem 0 0; padding: .9rem 0; overflow-x: auto; background: var(--
 
 /* After a resend, a signal runs from Testigo to the store. The lamps already show the result, so nothing waits for it. */
 @media (prefers-reduced-motion: no-preference) {
+    .working .lamp { animation: glow 1.4s ease-in-out infinite alternate; }
+    @keyframes glow { from { opacity: .45; } to { opacity: 1; } }
     .route.sent .wire:last-of-type::after, .route.sent .wire:nth-of-type(4)::after { content: ""; position: absolute; left: 0; width: 2.5rem; height: 7px; border-radius: 4px; background: linear-gradient(90deg, transparent, #f0a313); animation: run .7s .15s var(--settle) both; }
     @keyframes run { from { left: 0; opacity: 1; } 80% { opacity: 1; } to { left: calc(100% - 2.5rem); opacity: 0; } }
     ::view-transition-group(*) { animation-duration: .32s; animation-timing-function: var(--settle); }

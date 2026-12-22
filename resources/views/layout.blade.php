@@ -14,6 +14,7 @@
     <header class="top">
         <a class="brand" href="{{ route('home') }}"><i class="lamp ignored" aria-hidden="true"></i>Testigo</a>
         <p>{{ __('testigo.tagline') }}</p>
+        <a class="to-ai" href="{{ route('ai') }}" @if (request()->routeIs('ai')) aria-current="page" @endif>{{ __('testigo.ai.nav') }}</a>
         <nav aria-label="{{ __('testigo.show.language') }}">
             @foreach (['es' => 'Español', 'en' => 'English'] as $code => $name)
                 <a href="{{ route('language', $code) }}" lang="{{ $code }}" @if (app()->getLocale() === $code) aria-current="true" @endif>{{ $name }}</a>

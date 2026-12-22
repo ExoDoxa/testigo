@@ -21,6 +21,8 @@
     };
 
     $fieldName = $fix ? RuleExplainer::fieldName($fix['field'], app()->getLocale()) : null;
+    // One main button at a time: while a proposal waits for an answer, that one leads.
+    $proposed = $investigation?->status === 'done' && $investigation->accepted === null && $investigation->action()->runsHere();
     // Nothing to correct: the rules pass and the store never judged the content.
     $ready = ! $fix && in_array($notice->diagnosis, [Diagnosis::DestinationDown, null], true);
 @endphp
@@ -28,6 +30,7 @@
 @section('title', $title.' · Testigo')
 
 @section('content')
+@if ($notice->aiIsWorking())<div data-wait="{{ route('notices.ai.state', $notice) }}" hidden></div>@endif
 <nav class="crumb">
     <a href="{{ route('home') }}">← {{ __('testigo.back') }}</a>
     @if ($next)<a href="{{ route('notices.show', $next) }}">{{ __('testigo.show.next') }} →</a>@endif
@@ -68,12 +71,22 @@
                 </fieldset>
                 <div class="actions">
                     <button type="button" class="quiet" data-copy-visible=".says p" data-done="{{ __('testigo.show.copied') }}" hidden>{{ __('testigo.show.copy_text') }}</button>
-                    @if (! $explanation->byAi && config('testigo.ai.enabled'))
-                        <form method="post" action="{{ route('notices.ai', $notice) }}">@csrf<button class="quiet">{{ __('testigo.show.ask_ai') }}</button></form>
+                    @if ($writing?->isRunning())
+                        <span class="note">{{ __('testigo.agent.writing') }}</span>
+                    @elseif (! $explanation->byAi && config('testigo.ai.enabled'))
+                        <form method="post" action="{{ route('notices.ai', $notice) }}">@csrf<button class="quiet" name="task" value="explain">{{ __('testigo.show.ask_ai') }}</button></form>
                     @endif
                 </div>
-                @if ($explanation->byAi)<p class="note">{{ __('testigo.show.by_ai') }}</p>@endif
+                @if ($explanation->byAi)
+                    <p class="note">{{ __('testigo.show.by_ai', ['model' => $explanation->byAi]) }}</p>
+                @elseif ($writing && ! $writing->isRunning())
+                    <p class="error">{{ __('testigo.show.ai_failed') }}</p>
+                @endif
             </section>
+        @endif
+
+        @if ($investigation || (config('testigo.ai.enabled') && $status === NoticeStatus::Failed && $notice->diagnosis))
+            @include('investigation')
         @endif
 
         @if ($notice->canResend())
@@ -119,7 +132,7 @@
                         </div>
                     </details>
 
-                    <button class="main" data-busy="{{ __('testigo.fix.sending') }}">{{ __($ready ? 'testigo.show.resend' : 'testigo.fix.send') }}</button>
+                    <button @class(['main' => ! $proposed]) data-busy="{{ __('testigo.fix.sending') }}">{{ __($ready ? 'testigo.show.resend' : 'testigo.fix.send') }}</button>
                 </form>
             </section>
         @elseif ($notice->diagnosis === Diagnosis::BadSignature)
@@ -142,7 +155,7 @@
                         @endif
                     </div>
                     @if ($notice->reply_approved_at)
-                        <p class="note">{{ __('testigo.show.approved', ['date' => $notice->reply_approved_at->isoFormat('LLL')]) }}. {{ __('testigo.show.edit_reply') }}</p>
+                        <p class="note">{{ __('testigo.show.approved', ['date' => $notice->reply_approved_at->tz(config('testigo.timezone'))->isoFormat('LLL')]) }}. {{ __('testigo.show.edit_reply') }}</p>
                     @endif
                 </form>
             </section>
@@ -162,7 +175,7 @@
             <ol class="history">
                 <li>
                     <i class="lamp off" aria-hidden="true"></i>
-                    <div><strong>{{ __('testigo.history.arrived') }}</strong> <time datetime="{{ $notice->created_at->toIso8601String() }}">{{ $notice->created_at->isoFormat('ll LTS') }}</time></div>
+                    <div><strong>{{ __('testigo.history.arrived') }}</strong> <time datetime="{{ $notice->created_at->toIso8601String() }}">{{ $notice->created_at->tz(config('testigo.timezone'))->isoFormat('ll LTS') }}</time></div>
                 </li>
                 @if ($leg === 'sender')
                     <li>
@@ -176,7 +189,7 @@
                         <i class="lamp {{ $ok ? 'delivered' : 'failed' }}" aria-hidden="true"></i>
                         <div>
                             <strong>{{ __('testigo.history.'.($ok ? 'accepted' : ($code === null || $code >= 500 ? 'down' : 'rejected'))) }}</strong>
-                            <time datetime="{{ $attempt->created_at->toIso8601String() }}">{{ $attempt->created_at->isoFormat('ll LTS') }}</time>
+                            <time datetime="{{ $attempt->created_at->toIso8601String() }}">{{ $attempt->created_at->tz(config('testigo.timezone'))->isoFormat('ll LTS') }}</time>
                             @if ($attempt->corrected)<p>{{ __('testigo.history.corrected') }}</p>@endif
                             @unless ($ok)<p>{{ RuleExplainer::readable((string) $attempt->response) }}</p>@endunless
                             <p class="technical">{{ __('testigo.history.technical', ['code' => $code ?? '—', 'ms' => $attempt->duration_ms]) }}</p>
@@ -187,7 +200,7 @@
                     <li><i class="lamp delivered" aria-hidden="true"></i><div><strong>{{ __('testigo.history.resolved') }}</strong></div></li>
                 @endif
                 @if ($notice->reply_approved_at)
-                    <li><i class="lamp off" aria-hidden="true"></i><div><strong>{{ __('testigo.history.approved') }}</strong> <time datetime="{{ $notice->reply_approved_at->toIso8601String() }}">{{ $notice->reply_approved_at->isoFormat('ll LTS') }}</time></div></li>
+                    <li><i class="lamp off" aria-hidden="true"></i><div><strong>{{ __('testigo.history.approved') }}</strong> <time datetime="{{ $notice->reply_approved_at->toIso8601String() }}">{{ $notice->reply_approved_at->tz(config('testigo.timezone'))->isoFormat('ll LTS') }}</time></div></li>
                 @endif
             </ol>
         </section>
