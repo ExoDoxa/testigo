@@ -1,0 +1,96 @@
+<?php
+
+return [
+    'tagline' => 'Tells you what broke between two apps, and how to fix it.',
+    'back' => 'All notices',
+    'status' => ['delivered' => 'Delivered', 'failed' => 'Needs attention', 'ignored' => 'Repeated, no effect', 'resolved' => 'Resolved by another send'],
+    'types' => ['number' => 'a number', 'text' => 'text', 'boolean' => 'true or false', 'object' => 'a group of values', 'list' => 'a list', 'empty' => 'nothing'],
+    'fields' => ['id' => 'the ID', 'type' => 'the notice type', 'data.order' => 'the order number', 'data.amount' => 'the amount paid', 'data.currency' => 'the currency', 'data.customer.email' => 'the customer’s email'],
+    'field_fallback' => 'the “:field” value',
+    'audiences' => ['client' => 'Customer', 'support' => 'Support', 'developer' => 'Developer'],
+    'fix' => [
+        'title' => 'Correct :field', 'title_ready' => 'Ready to resend', 'title_json' => 'Correct the notice',
+        'received' => 'It arrived as “:value”.', 'missing' => 'This value didn’t arrive.', 'check' => 'Confirm it with whoever sent the payment.',
+        'ready' => 'The notice passes the rules. The store just needs to receive it.', 'number_hint' => 'Numbers only, with no thousands separators or currency sign.',
+        'invalid_number' => 'Use numbers only, with no thousands separators. For example: 247000.', 'invalid_text' => 'Enter the missing value.',
+        'advanced' => 'Edit the whole notice (JSON)', 'json_label' => 'Notice as JSON', 'json_ok' => 'The JSON is valid.', 'json_bad' => 'There’s a typo. Check commas, quotes and braces.', 'restore' => 'Go back to the original',
+        'store_off' => 'The store is off. Turn it on before you resend.', 'send' => 'Correct and resend', 'sending' => 'Sending…',
+    ],
+    'history' => [
+        'title' => 'What happened', 'arrived' => 'The notice arrived', 'stopped' => 'Testigo stopped it', 'ignored' => 'Testigo didn’t repeat it', 'accepted' => 'The store accepted it', 'rejected' => 'The store didn’t accept it', 'down' => 'The store failed to respond',
+        'corrected' => 'With a correction', 'technical' => 'Response :code in :ms ms', 'approved' => 'The customer reply was approved', 'resolved' => 'Another send resolved this notice',
+    ],
+    'index' => [
+        'leg_sender' => '{0} None failed on arrival|{1} 1 failed on arrival|[2,*] :count failed on arrival', 'leg_destination' => '{0} None failed at the store|{1} 1 failed at the store|[2,*] :count failed at the store',
+        'views' => ['all' => 'All', 'pending' => 'Needs attention', 'delivered' => 'Delivered'], 'filter' => 'Filter notices', 'only_leg' => ['sender' => 'Failed on arrival', 'destination' => 'Failed at the store'], 'clear' => 'Clear filters',
+        'search' => 'Search', 'search_hint' => 'Order, email or ID', 'none' => 'No notices match.', 'none_hint' => 'Try something else or clear the filters.', 'new' => 'New notices arrived. Refresh the list', 'newer' => 'Newer', 'older' => 'Older', 'pages' => 'Pages',
+        'pending' => '{0} Everything reached its destination|{1} :count notice needs attention|[2,*] :count notices need attention',
+        'empty' => 'No notices yet.', 'empty_demo' => 'No notices yet. Send one from the test bench.',
+        'no_type' => 'Notice with no type', 'notice' => 'Notice', 'result' => 'Result', 'arrived' => 'Arrived',
+    ],
+    'bench' => [
+        'title' => 'Test bench', 'intro' => 'Send a made-up payment notice and see what Testigo says.',
+        'store_on' => 'The store is on', 'store_off' => 'The store is off', 'turn_on' => 'Turn on', 'turn_off' => 'Turn off',
+        'cases' => ['ok' => 'Valid payment', 'missing_field' => 'Amount is missing', 'wrong_type' => 'Amount sent as text', 'broken_json' => 'Message cut short', 'bad_signature' => 'Signature doesn’t match', 'duplicate' => 'Same payment twice', 'rejected' => 'Payment in dollars'],
+    ],
+    'show' => [
+        'next' => 'Next one to fix', 'skip' => 'Skip to content', 'language' => 'Language', 'copy_text' => 'Copy explanation', 'reply_saved' => 'Reply approved. You can copy it now.',
+        'route' => ['ok' => 'The notice reached Testigo and the store.', 'sender' => 'The notice stopped at Testigo and never reached the store.', 'destination' => 'The notice reached Testigo but not the store.', 'duplicate' => 'Testigo recognized the copy and didn’t pass it to the store.'],
+        'delivered_title' => 'The notice arrived and the store processed it.', 'fixed_title' => 'Fixed: the store has now processed this notice.', 'resolved_title' => 'Another send of this notice already reached the store.', 'unknown_title' => 'The notice was saved, but delivery didn’t finish.',
+        'before' => 'What went wrong before', 'sender' => 'Sender', 'destination' => 'Store', 'explained_for' => 'Explained for', 'by_ai' => 'Written by AI. Check it before you use it.',
+        'ask_ai' => 'Write with AI', 'ai_failed' => 'The AI didn’t answer. The standard explanation is still here.',
+        'reply' => 'Reply to the customer', 'reply_hint' => 'Testigo doesn’t send it. Once approved, it’s ready to copy.', 'approve' => 'Approve reply', 'approved' => 'Approved on :date', 'edit_reply' => 'Editing and approving again replaces the previous one.', 'copy' => 'Copy', 'copied' => 'Copied',
+        'payload' => 'What arrived', 'original_kept' => 'The original is never changed.', 'resend' => 'Resend to the store',
+        'signature_block' => 'This notice can’t be resent: nothing proves who sent it. Fix the secret in the sending app and ask it for a new one.',
+    ],
+    'resend' => [
+        'delivered' => 'Done. The store processed the notice.', 'failed' => 'It was sent, but the store didn’t accept it.', 'ignored' => 'Not sent: this payment had already arrived.',
+        'blocked' => 'This notice can’t be resent.', 'id_changed' => 'Don’t change the “id”: it stops a payment from being processed twice.',
+        'broken_json' => 'This isn’t valid JSON. Check commas, quotes and braces.', 'missing_field' => '“:field” is still missing. It must be :expected.', 'wrong_type' => '“:field” must be :expected, and it is :received.',
+    ],
+    'explain' => [
+        'bad_signature' => [
+            'title' => 'We couldn’t verify who sent this notice.',
+            'client' => 'We received a notice about your payment but couldn’t confirm where it came from, so we stopped it as a precaution. We’re checking the connection and will write to you once it’s sorted.',
+            'support' => 'The signature doesn’t match. This usually means someone changed the secret in one of the two apps. Ask them to compare the secret on both sides and send the notice again. Don’t resend this one: it may not be genuine.',
+            'developer' => 'The HMAC-SHA256 of the body doesn’t match the X-Testigo-Signature header, or the header is absent. Sign the exact bytes you send, before the JSON is serialized again, and check that both sides use the same secret. Response: 401.',
+        ],
+        'broken_json' => [
+            'title' => 'The notice arrived cut short or badly written.',
+            'client' => 'We received the notice about your payment, but the message was incomplete. We’re checking the details so we can register your order.',
+            'support' => 'The message can’t be read: it was cut short or has a typo. Ask the sender to send it again. If you have the right data, you can correct it here and resend it.',
+            'developer' => 'The body isn’t valid JSON (:parser). Check whether something truncates it before sending, or whether you build it by joining strings. Response: 400.',
+        ],
+        'missing_field' => [
+            'title' => 'Missing: :field_name.',
+            'client' => 'We received the notice about your payment, but one detail was missing: :field_name. We’re confirming it so we can register your order.',
+            'support' => 'The notice arrived without :field_name. Look it up in the app that sent it, add it here and resend. If other notices have the same problem, ask them to check their webhook settings.',
+            'developer' => '“:field” is missing or empty. Expected :expected_name. Check whether the field was renamed or moved in the sending app. Response: 422.',
+        ],
+        'wrong_type' => [
+            'title' => 'One value arrived in a format we can’t use: :field_name.',
+            'client' => 'We received the notice about your payment, but one detail came in a format our system doesn’t recognize: :field_name. We’re correcting it so we can register your order.',
+            'support' => 'The notice has :field_name as :received_name, and it needs to be :expected_name. Correct it here and resend. A common case is an amount wrapped in quotes or written with separators.',
+            'developer' => '“:field” must be :expected_name and arrived as :received_name. Convert the value before serializing the JSON. Response: 422.',
+        ],
+        'duplicate' => [
+            'title' => 'This notice had already arrived. It wasn’t processed again.',
+            'client' => 'Your payment appears only once in our system. We received the notice twice and did not process it again.',
+            'support' => 'This is a copy of notice no. :first_notice, which was already delivered. You don’t need to do anything. If the customer sees two charges at their bank, that’s a question for the payment provider.',
+            'developer' => 'The “id” matches notice no. :first_notice, already delivered. We answered 200 so the sender stops retrying.',
+        ],
+        'destination_down' => [
+            'title' => 'The store didn’t respond. The notice is saved.',
+            'client' => 'We received the notice about your payment and it’s saved. Our order system had a problem, and we’ll register your order once it recovers. You don’t need to pay again.',
+            'support' => 'The notice is fine; the store failed. Once it’s working again, press “Resend to the store” without changing anything.',
+            'developer' => 'The destination answered :status_text. The notice passes the rules, so the problem is on the destination’s side: check its logs for that time. The sender got a 202, because the notice was saved.',
+        ],
+        'destination_rejected' => [
+            'title' => 'The store received the notice but didn’t accept it.',
+            'client' => 'We received the notice about your payment, but our order system didn’t accept one of the details. We’re checking it so we can register your order.',
+            'support' => 'The store answered: “:response”. Use that message to correct the value here and resend. If you don’t know the right value, confirm it with whoever sent the payment first.',
+            'developer' => 'The destination answered :status_text: :response. The notice passes Testigo’s rules but not the destination’s. If this will happen again, add that condition to the source’s rules.',
+        ],
+    ],
+    'no_answer' => 'nothing within 5 seconds',
+];

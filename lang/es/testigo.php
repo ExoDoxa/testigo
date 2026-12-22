@@ -1,0 +1,96 @@
+<?php
+
+return [
+    'tagline' => 'Dice qué falló entre dos aplicaciones y cómo arreglarlo.',
+    'back' => 'Todos los avisos',
+    'status' => ['delivered' => 'Entregado', 'failed' => 'Por resolver', 'ignored' => 'Repetido, sin efecto', 'resolved' => 'Resuelto por otro envío'],
+    'types' => ['number' => 'un número', 'text' => 'un texto', 'boolean' => 'verdadero o falso', 'object' => 'un grupo de datos', 'list' => 'una lista', 'empty' => 'nada'],
+    'fields' => ['id' => 'el identificador', 'type' => 'el tipo de aviso', 'data.order' => 'el número de pedido', 'data.amount' => 'el valor pagado', 'data.currency' => 'la moneda', 'data.customer.email' => 'el correo del cliente'],
+    'field_fallback' => 'el dato «:field»',
+    'audiences' => ['client' => 'Cliente', 'support' => 'Soporte', 'developer' => 'Programador'],
+    'fix' => [
+        'title' => 'Corrige :field', 'title_ready' => 'Todo listo para reenviar', 'title_json' => 'Corrige el aviso',
+        'received' => 'Llegó como «:value».', 'missing' => 'Este dato no llegó.', 'check' => 'Confirma el valor con quien envió el pago.',
+        'ready' => 'El aviso cumple las reglas. Solo falta que la tienda lo reciba.', 'number_hint' => 'Solo números, sin puntos de miles ni signo de pesos.',
+        'invalid_number' => 'Escribe solo números, sin puntos de miles. Por ejemplo: 247000.', 'invalid_text' => 'Escribe el dato que falta.',
+        'advanced' => 'Editar el aviso completo (JSON)', 'json_label' => 'Aviso en formato JSON', 'json_ok' => 'JSON bien escrito.', 'json_bad' => 'Hay un error de escritura. Revisa comas, comillas y llaves.', 'restore' => 'Volver al original',
+        'store_off' => 'La tienda está apagada. Enciéndela antes de reenviar.', 'send' => 'Corregir y reenviar', 'sending' => 'Enviando…',
+    ],
+    'history' => [
+        'title' => 'Qué pasó', 'arrived' => 'Llegó el aviso', 'stopped' => 'Testigo lo detuvo', 'ignored' => 'Testigo no lo repitió', 'accepted' => 'La tienda lo aceptó', 'rejected' => 'La tienda no lo aceptó', 'down' => 'La tienda no respondió bien',
+        'corrected' => 'Con una corrección', 'technical' => 'Respuesta :code en :ms ms', 'approved' => 'Se aprobó la respuesta al cliente', 'resolved' => 'Otro envío resolvió este aviso',
+    ],
+    'index' => [
+        'leg_sender' => '{0} Ninguno falló al llegar|{1} 1 falló al llegar|[2,*] :count fallaron al llegar', 'leg_destination' => '{0} Ninguno falló en la tienda|{1} 1 falló en la tienda|[2,*] :count fallaron en la tienda',
+        'views' => ['all' => 'Todos', 'pending' => 'Por resolver', 'delivered' => 'Entregados'], 'filter' => 'Filtrar avisos', 'only_leg' => ['sender' => 'Fallaron al llegar', 'destination' => 'Fallaron en la tienda'], 'clear' => 'Quitar filtros',
+        'search' => 'Buscar', 'search_hint' => 'Pedido, correo o ID', 'none' => 'Ningún aviso coincide.', 'none_hint' => 'Prueba con otro dato o quita los filtros.', 'new' => 'Llegaron avisos nuevos. Actualizar la lista', 'newer' => 'Más recientes', 'older' => 'Anteriores', 'pages' => 'Páginas',
+        'pending' => '{0} Todo llegó a su destino|{1} :count aviso por resolver|[2,*] :count avisos por resolver',
+        'empty' => 'Todavía no hay avisos.', 'empty_demo' => 'Todavía no hay avisos. Envía uno desde el banco de pruebas.',
+        'no_type' => 'Aviso sin tipo', 'notice' => 'Aviso', 'result' => 'Resultado', 'arrived' => 'Llegó',
+    ],
+    'bench' => [
+        'title' => 'Banco de pruebas', 'intro' => 'Envía un aviso de pago ficticio y mira qué dice Testigo.',
+        'store_on' => 'La tienda está encendida', 'store_off' => 'La tienda está apagada', 'turn_on' => 'Encender', 'turn_off' => 'Apagar',
+        'cases' => ['ok' => 'Pago correcto', 'missing_field' => 'Falta el valor pagado', 'wrong_type' => 'El valor viene como texto', 'broken_json' => 'El mensaje llega cortado', 'bad_signature' => 'La firma no coincide', 'duplicate' => 'El mismo pago dos veces', 'rejected' => 'Pago en dólares'],
+    ],
+    'show' => [
+        'next' => 'Siguiente por resolver', 'skip' => 'Ir al contenido', 'language' => 'Idioma', 'copy_text' => 'Copiar explicación', 'reply_saved' => 'Respuesta aprobada. Ya puedes copiarla.',
+        'route' => ['ok' => 'El aviso llegó a Testigo y a la tienda.', 'sender' => 'El aviso se detuvo en Testigo y no llegó a la tienda.', 'destination' => 'El aviso llegó a Testigo, pero no pasó a la tienda.', 'duplicate' => 'Testigo reconoció la copia y no la pasó a la tienda.'],
+        'delivered_title' => 'El aviso llegó y la tienda lo procesó.', 'fixed_title' => 'Se arregló: la tienda ya procesó este aviso.', 'resolved_title' => 'Otro envío del mismo aviso ya llegó a la tienda.', 'unknown_title' => 'El aviso se guardó, pero la entrega no terminó.',
+        'before' => 'Antes falló por esto', 'sender' => 'Quien envía', 'destination' => 'Tienda', 'explained_for' => 'Explicación para', 'by_ai' => 'Redactada por IA. Revísala antes de usarla.',
+        'ask_ai' => 'Redactar con IA', 'ai_failed' => 'La IA no respondió. Sigue la explicación de siempre.',
+        'reply' => 'Respuesta al cliente', 'reply_hint' => 'Testigo no la envía. Al aprobarla queda lista para copiar.', 'approve' => 'Aprobar respuesta', 'approved' => 'Aprobada el :date', 'edit_reply' => 'Al cambiarla y aprobarla de nuevo, reemplaza la anterior.', 'copy' => 'Copiar', 'copied' => 'Copiada',
+        'payload' => 'Lo que llegó', 'original_kept' => 'El original no se modifica.', 'resend' => 'Reenviar a la tienda',
+        'signature_block' => 'Este aviso no se puede reenviar: no hay prueba de quién lo mandó. Corrige la clave en la aplicación que envía y pídele uno nuevo.',
+    ],
+    'resend' => [
+        'delivered' => 'Listo. La tienda procesó el aviso.', 'failed' => 'Se envió, pero la tienda no lo aceptó.', 'ignored' => 'No se envió: este pago ya había llegado antes.',
+        'blocked' => 'Este aviso no se puede reenviar.', 'id_changed' => 'No cambies el identificador («id»): evita que un pago se procese dos veces.',
+        'broken_json' => 'El texto no es JSON válido. Revisa comas, comillas y llaves.', 'missing_field' => 'Todavía falta «:field». Debe ser :expected.', 'wrong_type' => '«:field» debe ser :expected y ahora es :received.',
+    ],
+    'explain' => [
+        'bad_signature' => [
+            'title' => 'No pudimos comprobar quién mandó este aviso.',
+            'client' => 'Recibimos un aviso de tu pago, pero no pudimos confirmar su origen, así que lo detuvimos por seguridad. Estamos revisando la conexión y te escribiremos cuando quede resuelto.',
+            'support' => 'La firma del aviso no coincide. Suele pasar cuando alguien cambió la clave en una de las dos aplicaciones. Pide que comparen la clave en ambos lados y que envíen el aviso de nuevo. No reenvíes este: podría no ser legítimo.',
+            'developer' => 'El HMAC-SHA256 del cuerpo no coincide con la cabecera X-Testigo-Signature, o la cabecera no llegó. Calcula la firma sobre los bytes exactos que envías, antes de volver a serializar el JSON, y revisa que ambos lados usen el mismo secreto. Respuesta: 401.',
+        ],
+        'broken_json' => [
+            'title' => 'El aviso llegó cortado o mal escrito.',
+            'client' => 'Recibimos el aviso de tu pago, pero el mensaje llegó incompleto. Estamos revisando los datos para registrar tu pedido.',
+            'support' => 'El mensaje no se puede leer: quedó cortado o tiene un error de escritura. Pide a quien lo envía que lo mande otra vez. Si tienes los datos correctos, puedes corregirlo aquí y reenviarlo.',
+            'developer' => 'El cuerpo no es JSON válido (:parser). Revisa si algo corta el mensaje antes de enviarlo o si lo armas uniendo textos. Respuesta: 400.',
+        ],
+        'missing_field' => [
+            'title' => 'Falta :field_name.',
+            'client' => 'Recibimos el aviso de tu pago, pero le faltaba un dato: :field_name. Lo estamos confirmando para registrar tu pedido.',
+            'support' => 'El aviso llegó sin :field_name. Búscalo en la aplicación que lo envió, agrégalo aquí y reenvía. Si se repite con otros avisos, pide que revisen la configuración del envío.',
+            'developer' => 'Falta «:field» o llegó vacío. Se espera :expected_name. Revisa si el campo cambió de nombre o de lugar en la aplicación que envía. Respuesta: 422.',
+        ],
+        'wrong_type' => [
+            'title' => 'Un dato llegó en un formato que no sirve: :field_name.',
+            'client' => 'Recibimos el aviso de tu pago, pero un dato llegó en un formato que nuestro sistema no reconoce: :field_name. Lo estamos corrigiendo para registrar tu pedido.',
+            'support' => 'El aviso trae :field_name como :received_name, y se necesita :expected_name. Corrígelo aquí y reenvía. Un caso común es un valor entre comillas o con puntos.',
+            'developer' => '«:field» debe ser :expected_name y llegó como :received_name. Convierte el valor antes de serializar el JSON. Respuesta: 422.',
+        ],
+        'duplicate' => [
+            'title' => 'Este aviso ya había llegado. No se procesó otra vez.',
+            'client' => 'Tu pago aparece una sola vez en nuestro sistema. Recibimos el aviso repetido y no lo procesamos de nuevo.',
+            'support' => 'Es una copia del aviso n.º :first_notice, que ya se entregó. No tienes que hacer nada. Si el cliente ve dos cobros en su banco, eso se revisa con la pasarela de pagos.',
+            'developer' => 'El «id» coincide con el del aviso n.º :first_notice, ya entregado. Se respondió 200 para que la aplicación deje de reintentar.',
+        ],
+        'destination_down' => [
+            'title' => 'La tienda no respondió. El aviso está guardado.',
+            'client' => 'Recibimos el aviso de tu pago y está guardado. Nuestro sistema de pedidos tuvo una falla y registraremos tu pedido cuando se recupere. No necesitas pagar otra vez.',
+            'support' => 'El aviso está bien; falló la tienda. Cuando vuelva a funcionar, pulsa «Reenviar a la tienda», sin cambiar nada.',
+            'developer' => 'El destino respondió :status_text. El aviso cumple las reglas, así que el problema está en el destino: revisa sus registros a esa hora. A quien envió se le respondió 202, porque el aviso quedó guardado.',
+        ],
+        'destination_rejected' => [
+            'title' => 'La tienda recibió el aviso, pero no lo aceptó.',
+            'client' => 'Recibimos el aviso de tu pago, pero nuestro sistema de pedidos no aceptó uno de los datos. Lo estamos revisando para registrar tu pedido.',
+            'support' => 'La tienda respondió: «:response». Con ese mensaje, corrige el dato aquí y reenvía. Si no sabes cuál es el valor correcto, confírmalo antes con quien envió el pago.',
+            'developer' => 'El destino respondió :status_text: :response. El aviso cumple las reglas de Testigo, pero no las del destino. Si va a repetirse, agrega esa condición a las reglas de la fuente.',
+        ],
+    ],
+    'no_answer' => 'nada en 5 segundos',
+];
