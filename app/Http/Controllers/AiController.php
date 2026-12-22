@@ -24,9 +24,9 @@ class AiController extends Controller
     public function index(Models $models): View
     {
         $order = config('testigo.ai.enabled') ? $models->order() : [];
-        // The latest answer of each model to each question, only for the current version of the agent.
+        // Every round counts, but only those of the current version of the agent.
         $exams = AiRun::where('task', 'exam')->where('version', Investigator::VERSION)->orderBy('id')->get()
-            ->groupBy('provider')->map(fn ($runs) => $runs->keyBy('exam_case'));
+            ->groupBy('provider');
         $real = AiRun::where('task', 'investigate')
             ->selectRaw('model, count(*) as total, sum(case when accepted then 1 else 0 end) as accepted, count(accepted) as decided')->groupBy('model')->get();
 

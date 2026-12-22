@@ -13,6 +13,7 @@ class CompareAi extends Command
 {
     protected $signature = 'ai:compare
         {providers?* : Names such as openai or ollama:qwen3:4b. By default, the ones in TESTIGO_AI_PROVIDERS}
+        {--times=1 : Rounds of the exam. Models do not always answer the same, so one round proves little}
         {--min=0 : Exit with an error if a model gets fewer right answers than this percentage}';
 
     protected $description = 'Give every AI model the same exam and compare right answers, time and cost';
@@ -24,7 +25,8 @@ class CompareAi extends Command
         $good = true;
 
         foreach ($names as $name) {
-            $runs = collect(Exam::cases())->map(fn (array $case, string $key) => $this->examine($models, $investigator, $name, $key, $case));
+            $runs = collect(range(1, max(1, (int) $this->option('times'))))->flatMap(fn () => collect(Exam::cases())
+                ->map(fn (array $case, string $key) => $this->examine($models, $investigator, $name, $key, $case))->values());
             $right = $runs->where('passed', true)->count();
             $good = $good && $right * 100 >= $this->option('min') * $runs->count();
             $rows[] = [

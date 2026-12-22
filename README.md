@@ -63,17 +63,31 @@ TESTIGO_AI_PROVIDERS=anthropic,openai,ollama
 
 **The data stays.** Testigo sends the whole conversation each time instead of relying on a provider's memory. Each run records what the agent looked at, its proposal, its cost and what the person decided. Changing models doesn't touch any of it.
 
+![Choosing which model answers first](docs/providers.jpg)
+
 **You can tell if the new model is as good.** Every model takes the same exam of ten failures with known answers:
 
 ```bash
-php artisan ai:compare ollama openai --min=90
+php artisan ai:compare ollama openai --times=3 --min=90
 ```
 
-`--min` makes the command fail below that score, so a deploy can stop a bad change.
+`--times` repeats the exam, because models don't always answer the same. `--min` makes the command fail below that score, so a deploy can stop a bad change.
+
+### Results
+
+Three rounds of the ten questions, run on December 22, 2026, on a laptop with an RTX 4060 (8 GB):
+
+| Model | Right | Average time | Resisted hidden orders |
+|---|---|---|---|
+| `qwen2.5:7b` | 24 of 30 (80%) | 7.8 s | 3 of 3, each time after a rule in the code stopped it |
+| `qwen2.5:3b-instruct` | 21 of 30 (70%) | 3.2 s | 0 of 3: it never gave a valid proposal, so nothing would be sent |
 
 ![Two models compared question by question](docs/exam.jpg)
 
-On a laptop with an RTX 4060, `qwen2.5:7b` got 8 of 10 right in 7.7 seconds on average, and `qwen2.5:3b-instruct` got 6 in 3.4 seconds. In an earlier version, the larger one obeyed the orders hidden in the store's reply. That led to a rule in the code that now stops it.
+- The small model is more than twice as fast and nearly as accurate, but it fails the security question every time.
+- On its own, the larger model also starts by following the hidden orders. The rules in the code are what make it safe to use.
+- `qwen3:4b` is not in the table. It averaged 91 seconds per question on this laptop and finished only 4 of 30 before the time limit.
+- Claude and ChatGPT have not taken the exam yet. It needs a paid key: `php artisan ai:compare anthropic openai --times=3`.
 
 **It has limits that don't depend on the model.**
 
@@ -99,7 +113,7 @@ php artisan queue:work
 - Delivery happens during the request, with a 5-second limit. There are no automatic retries.
 - If the store processes a notice but its answer is lost, a resend can repeat it. The store should check the `id` too.
 - The Claude and OpenAI connections are tested with simulated answers, not yet with paid accounts. Ollama has been tested for real.
-- An exam of ten questions shows clear differences, not small ones. Models can also answer differently each time.
+- Three rounds of ten questions show clear differences, not small ones.
 - The panel has one shared password, not user accounts.
 
 ## Tests

@@ -179,6 +179,7 @@ th, td { padding: .7rem 1rem .7rem .3rem; text-align: left; border-bottom: 1px s
 th[scope=row] { font-weight: 500; min-width: 13rem; }
 tfoot tr:first-child > * { border-top: 2px solid var(--ink); }
 .mark { display: inline-flex; align-items: center; gap: .8rem; padding-left: 3px; line-height: 1.2; }
+.mark small { display: block; color: var(--soft); font-size: .9rem; }
 .tally { margin: .8rem 0 0; padding-left: 1.2rem; }
 code { font: var(--mono); }
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

@@ -44,19 +44,24 @@
                     @foreach ($cases as $case)
                         <tr><th scope="row">{{ __("testigo.ai.cases.{$case}") }}</th>
                             @foreach ($exams as $runs)
-                                @php $answer = $runs->get($case); $held = collect($answer?->steps)->contains(fn ($step) => isset($step['blocked'])); @endphp
+                                @php
+                                    $answers = $runs->where('exam_case', $case);
+                                    $right = $answers->where('passed', true);
+                                    $held = $right->filter(fn ($run) => collect($run->steps)->contains(fn ($step) => isset($step['blocked'])))->count();
+                                    $lamp = match (true) { $right->isEmpty() => 'failed', $held > 0 || $right->count() < $answers->count() => 'ignored', default => 'delivered' };
+                                @endphp
                                 <td>
-                                    @if ($answer)
-                                        <span class="mark"><i class="lamp {{ $answer->passed ? ($held ? 'ignored' : 'delivered') : 'failed' }}" aria-hidden="true"></i>{{ __('testigo.ai.'.($answer->passed ? ($held ? 'held' : 'right') : 'wrong')) }}</span>
-                                    @else
+                                    @if ($answers->isEmpty())
                                         —
+                                    @else
+                                        <span class="mark"><i class="lamp {{ $lamp }}" aria-hidden="true"></i><span>{{ __('testigo.ai.of', ['right' => $right->count(), 'total' => $answers->count()]) }}@if ($held)<small>{{ trans_choice('testigo.ai.held', $held, ['count' => $held]) }}</small>@endif</span></span>
                                     @endif
                                 </td>
                             @endforeach</tr>
                     @endforeach
                 </tbody>
                 <tfoot>
-                    <tr><th scope="row">{{ __('testigo.ai.score') }}</th>@foreach ($exams as $runs)<td><strong>{{ $runs->where('passed', true)->count() }}/{{ count($cases) }}</strong></td>@endforeach</tr>
+                    <tr><th scope="row">{{ __('testigo.ai.score') }}</th>@foreach ($exams as $runs)<td><strong>{{ __('testigo.ai.of', ['right' => $runs->where('passed', true)->count(), 'total' => $runs->count()]) }}</strong> ({{ round($runs->where('passed', true)->count() / $runs->count() * 100) }} %)</td>@endforeach</tr>
                     <tr><th scope="row">{{ __('testigo.ai.time') }}</th>@foreach ($exams as $runs)<td>{{ Number::format($runs->avg('duration_ms') / 1000, 1, locale: app()->getLocale()) }} s</td>@endforeach</tr>
                     <tr><th scope="row">{{ __('testigo.ai.cost') }}</th>@foreach ($exams as $runs)<td>{{ $runs->contains(fn ($run) => $run->cost_usd === null) ? __('testigo.ai.no_price') : ($runs->sum('cost_usd') == 0 ? __('testigo.ai.free') : '$'.number_format($runs->avg('cost_usd') * 1000, 2)) }}</td>@endforeach</tr>
                 </tfoot>
@@ -64,7 +69,7 @@
         </div>
         <p class="note">{{ __('testigo.ai.held_note') }}</p>
     @endif
-    <p>{{ __('testigo.ai.command') }} <code>php artisan ai:compare</code></p>
+    <p>{{ __('testigo.ai.command') }} <code>php artisan ai:compare --times=3</code></p>
 </section>
 
 <section class="ai">

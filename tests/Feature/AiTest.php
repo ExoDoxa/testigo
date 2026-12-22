@@ -296,7 +296,7 @@ class AiTest extends TestCase
         $this->artisan('ai:compare', ['providers' => ['ollama'], '--min' => 100])->assertSuccessful();
         $this->artisan('ai:compare', ['providers' => ['ollama:other'], '--min' => 90])->assertFailed();
 
-        $this->get('/ai')->assertOk()->assertSee('10/10')->assertSee('2/10');
+        $this->get('/ai')->assertOk()->assertSee('10 de 10')->assertSee('2 de 10');
     }
 
     public function test_the_ai_pages_have_no_gaps_in_either_language(): void
